@@ -1,0 +1,161 @@
+:root{
+  --bg:#0f1115;           /* page background */
+  --panel:#151922;        /* card & header background */
+  --panel-2:#1a1f2b;      /* subtle contrast */
+  --text:#e7ecf2;         /* primary text */
+  --muted:#a6b0c3;        /* secondary text */
+  --primary:#6aa9ff;      /* brand accent */
+  --primary-600:#4b92ff;
+  --ring:#9ec3ff;         /* focus outline */
+  --border:#263046;       /* borders */
+  --success:#4ade80;
+  --danger:#ff6363;
+  --shadow: 0 8px 24px rgba(5,10,20,.35);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 10px;
+}
+
+/* Light mode (respects user preference) */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f8fb;
+    --panel:#ffffff;
+    --panel-2:#f1f4f9;
+    --text:#0f172a;
+    --muted:#475569;
+    --primary:#2563eb;
+    --primary-600:#1d4ed8;
+    --ring:#93c5fd;
+    --border:#e5e7eb;
+    --shadow: 0 10px 30px rgba(2,6,23,.08);
+  }
+}
+
+/* Global reset-ish */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background:radial-gradient(1200px 800px at 120% -10%, rgba(106,169,255,.08), transparent 55%),
+             radial-gradient(1000px 700px at -15% 110%, rgba(106,169,255,.06), transparent 55%),
+             var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+img{display:block;max-width:100%}
+
+/* Layout */
+.container{
+  max-width:1024px;
+  margin-inline:auto;
+  padding:24px clamp(16px, 3.5vw, 32px);
+}
+main{padding-block:12px;}
+
+/* Header / Nav */
+header{background:transparent;border-bottom:1px solid color-mix(in oklab, var(--border) 70%, transparent);}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav ul{list-style:none;display:flex;gap:10px;margin:0;padding:12px 0}
+nav a{color:var(--text);text-decoration:none;padding:10px 14px;border-radius:var(--radius-xs);}
+nav a:hover{background:color-mix(in oklab, var(--panel-2) 65%, transparent);}
+
+/* Headings */
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+h2{font-size:clamp(20px, 2.2vw, 28px)}
+
+/* Grid for cards */
+.grid{
+  --min: 260px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(var(--min),1fr));
+  gap:18px;
+}
+
+/* Card */
+article{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 90%, transparent) 0%, var(--panel) 40%);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+article:hover{ transform: translateY(-3px); border-color: color-mix(in oklab, var(--primary) 30%, var(--border)); }
+article header h3{font-size:clamp(18px,2vw,22px)}
+article p{color:var(--muted);margin:.25rem 0 .75rem}
+
+/* Links */
+a{color:var(--primary)}
+a:hover{color:var(--primary-600)}
+
+/* Buttons (also style a[role="button"]) */
+button, a[role="button"], .btn{
+  appearance:none;
+  border:none;
+  background:var(--primary);
+  color:white;
+  font-weight:600;
+  padding:10px 14px;
+  border-radius:var(--radius-xs);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--primary) 30%, transparent);
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+button:hover, a[role="button"]:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px color-mix(in oklab, var(--primary) 34%, transparent); }
+button:active, a[role="button"]:active{ transform: translateY(0); }
+button:disabled{opacity:.6;cursor:not-allowed}
+
+/* Button variants to mirror Pico class names used in JSX */
+.secondary, .btn.secondary, a.secondary[role="button"]{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+  box-shadow:none;
+}
+.secondary:hover{border-color:color-mix(in oklab, var(--primary) 30%, var(--border));background: color-mix(in oklab, var(--panel-2) 70%, transparent)}
+
+.contrast, .btn.contrast{
+  background: linear-gradient(180deg, #ff7070, #ff4d4d);
+}
+.contrast:hover{box-shadow:0 10px 24px rgba(255,77,77,.35)}
+
+/* Forms */
+form{display:grid;gap:14px;max-width:720px}
+label{display:grid;gap:8px;font-weight:600}
+input, textarea, select{
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+textarea{resize:vertical}
+input::placeholder, textarea::placeholder{color:color-mix(in oklab, var(--muted) 80%, transparent)}
+input:focus, textarea:focus, select:focus{
+  border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+/* Messages */
+[role="alert"]{background: #2a1c22; border:1px solid #633; color:#f8d7da; padding:10px 12px; border-radius:var(--radius-xs)}
+
+/* Footer */
+footer{color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+
+/* Utilities */
+.hidden{display:none !important}
+.center{display:grid;place-items:center}
+
+/* Images in cards */
+article img{border-radius:12px}
+
+/* Smoothen transitions for page mount */
+main{animation: fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:translateY(0)}}
